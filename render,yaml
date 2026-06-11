@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: btc-residual
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: EXECUTION_MODE
+        value: paper
+      - key: PAPER_BALANCE
+        value: "100"
+      - key: ORDER_USDT
+        value: "10"
+      - key: LEVERAGE
+        value: "3"
+      - key: MAX_POSITIONS
+        value: "6"
+      - key: ZSCORE_ENTRY
+        value: "2.0"
+      - key: ZSCORE_EXIT
+        value: "0.5"
+      - key: LOOKBACK
+        value: "20"
+      - key: SCAN_INTERVAL
+        value: "1800"
+      - key: HARD_STOP_PCT
+        value: "-8.0"
+      - key: TAKE_PROFIT_PCT
+        value: "5.0"
